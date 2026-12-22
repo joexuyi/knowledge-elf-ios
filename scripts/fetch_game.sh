@@ -38,6 +38,23 @@
 #   to 114vh wide (68.4vh tall, centred), and the pad / A key /
 #   menu sit in the sky margins beside the stage; the hint chip
 #   tracks the stage's top-left corner via calc()
+# - build #6 reworks the landscape field-mode rules again
+#   (marker bumped): on device the #5 pad / A key still looked
+#   cut. Measured root cause: with #panel forced static, the
+#   .mapPanel overlay's containing block is #console (top:1% +
+#   height:98%, so its bottom edge sits at 99% of the page),
+#   while the in-flow creator bar (justify-content:center column)
+#   ends at ~93% and has z-index:20 over the overlay's 6 - the
+#   black bar paints over the pad's down arm and the A key's
+#   lower half, and the stage is stuck at 114vh wide inside the
+#   console column. Now, in landscape field mode only: #console
+#   is position:static with no transform, so every overlay's
+#   containing block is #game (the viewport); #screen fills
+#   #game and #stage is centred at full height with its exact
+#   480/288 box (click-to-move mapping stays exact); header and
+#   creator bar become slim overlay strips (top / bottom-centre,
+#   clear of the corners); pad, A key and menu are anchored to
+#   the viewport corners, translucent, fully inside the screen
 set -eu
 cd "$(dirname "$0")/.."
 ROOT="${PWD}"
@@ -193,16 +210,16 @@ if ! grep -q 'padDirAt' "${MAINJS}"; then
 fi
 echo "dpad patch verified in js/main.js"
 
-echo "patch css/game.css: append build #5 styles (xpad + landscape)"
+echo "patch css/game.css: append build #6 styles (xpad + landscape)"
 GAMECSS="${DEST}/css/game.css"
-CSSMARKER='build #5 patch (fetch_game.sh)'
+CSSMARKER='build #6 patch (fetch_game.sh)'
 if grep -q "${CSSMARKER}" "${GAMECSS}"; then
   echo "css patch marker already present in css/game.css" >&2
   exit 1
 fi
 cat >> "${GAMECSS}" <<'CSSEOF'
 
-/* === build #5 patch (fetch_game.sh): emulator dpad + landscape layout === */
+/* === build #6 patch (fetch_game.sh): emulator dpad + landscape layout === */
 .xpad{position:relative;filter:drop-shadow(0 3px 0 #141d33)}
 .xpad>span{display:flex;align-items:center;justify-content:center}
 .xpad .xarm,.xpad .xmid{background:#415378;color:#fff;font-size:2.4vh;line-height:1}
@@ -213,17 +230,22 @@ cat >> "${GAMECSS}" <<'CSSEOF'
 .xpad .xarm.right{border:var(--px) solid var(--ink);border-left:0;border-radius:0 6px 6px 0}
 .xpad[data-active-dir="up"] .xarm.up,.xpad[data-active-dir="down"] .xarm.down,.xpad[data-active-dir="left"] .xarm.left,.xpad[data-active-dir="right"] .xarm.right{background:#5d76ab;box-shadow:inset 0 3px 6px #10182e99}
 @media (orientation:landscape) and (min-aspect-ratio:13/10){
- #game[data-panel="field"] #console{width:100%;left:0;transform:none;height:98%;top:1%}
- #game[data-panel="field"] #screen{width:114vh;align-self:center}
+ #game[data-panel="field"] #console{position:static;transform:none;height:auto}
+ #game[data-panel="field"] #screen{position:absolute;inset:0;width:auto;height:auto;background:transparent;box-shadow:none;z-index:1}
+ #game[data-panel="field"] #stage{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);width:min(166.67vh,100%);height:auto;aspect-ratio:480/288}
+ #game[data-panel="field"] #resetPuzzle{top:9vh;left:50%;transform:translateX(-50%);width:24vh;height:6vh}
+ #game[data-panel="field"] header{position:absolute;top:.8vh;left:1vh;right:1vh;height:7.4vh;z-index:7}
  #game[data-panel="field"] #panel{position:static;height:0;min-height:0}
  #game[data-panel="field"] .mapPanel{position:absolute;inset:0;padding:0;background:none;border:0;box-shadow:none;pointer-events:none;z-index:6}
  #game[data-panel="field"] .mapPanel>*{pointer-events:auto}
- #game[data-panel="field"] .mapPanel .dpad{position:absolute;left:2vh;bottom:3vh;width:26vh;height:26vh}
+ #game[data-panel="field"] .mapPanel .dpad{position:absolute;left:2vh;bottom:2.5vh;width:26vh;height:26vh;opacity:.82}
  #game[data-panel="field"] .mapPanel .dpad .xarm{font-size:3.6vh}
- #game[data-panel="field"] .mapPanel .actkey{position:absolute;right:2vh;bottom:3vh;width:14vh;height:14vh;font-size:5.2vh}
- #game[data-panel="field"] .mapPanel .navMenu{position:absolute;right:2vh;bottom:20vh;display:flex;flex-direction:column;height:auto;width:17vh;gap:1vh;flex:none}
+ #game[data-panel="field"] .mapPanel .actkey{position:absolute;right:2vh;bottom:2.5vh;width:14vh;height:14vh;font-size:5.2vh;opacity:.85}
+ #game[data-panel="field"] .mapPanel .navMenu{position:absolute;right:2vh;bottom:19.5vh;display:flex;flex-direction:column;height:auto;width:17vh;gap:1vh;flex:none;opacity:.9}
  #game[data-panel="field"] .mapPanel .navMenu button{flex:none;font-size:2.4vh;padding:.32em .4em}
- #game[data-panel="field"] .mapPanel #mapHint{position:absolute;left:calc(50% - 55.5vh);top:17.5vh;max-width:37vh;background:#fff9dfd9;border:var(--px) solid var(--ink);border-radius:calc(var(--px)*2);padding:.45em .65em;font-size:2vh;line-height:1.35;letter-spacing:0}
+ #game[data-panel="field"] .mapPanel #mapHint{position:absolute;left:2vh;top:9.4vh;max-width:37vh;background:#fff9dfd9;border:var(--px) solid var(--ink);border-radius:calc(var(--px)*2);padding:.45em .65em;font-size:2vh;line-height:1.35;letter-spacing:0}
+ #game[data-panel="field"] #creatorBar{position:absolute;left:50%;transform:translateX(-50%);bottom:1.2vh;width:max-content;max-width:96vh;margin:0;padding:2px 8px;font-size:clamp(9px,1.85vh,12px)}
+ #game[data-panel="field"] #creatorBar span{white-space:nowrap}
  #game[data-screen="start"] #intro{gap:1.6vh}
  #game[data-screen="start"] #logo{width:auto;height:15vh;max-width:80%}
  #game[data-screen="start"] #cards{width:min(96%,102vh);gap:2vh}
