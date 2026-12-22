@@ -29,6 +29,15 @@
 #   top and bottom on landscape phones) and a narrower landscape
 #   console for battle/question screens (their column also added
 #   up past the 98vh console height)
+# - build #5 reworks the landscape field-mode rules in that same
+#   css block (marker bumped): the #3/#4 overlay put the 26vh pad
+#   and the right-hand menu on top of the stage because the
+#   console was widened to 142vh, and the column still overflowed
+#   (~104.7vh, creator bar clipped). Now the field console spans
+#   the full width with no centring transform, the stage shrinks
+#   to 114vh wide (68.4vh tall, centred), and the pad / A key /
+#   menu sit in the sky margins beside the stage; the hint chip
+#   tracks the stage's top-left corner via calc()
 set -eu
 cd "$(dirname "$0")/.."
 ROOT="${PWD}"
@@ -184,16 +193,16 @@ if ! grep -q 'padDirAt' "${MAINJS}"; then
 fi
 echo "dpad patch verified in js/main.js"
 
-echo "patch css/game.css: append build #4 styles (xpad + landscape)"
+echo "patch css/game.css: append build #5 styles (xpad + landscape)"
 GAMECSS="${DEST}/css/game.css"
-CSSMARKER='build #4 patch (fetch_game.sh)'
+CSSMARKER='build #5 patch (fetch_game.sh)'
 if grep -q "${CSSMARKER}" "${GAMECSS}"; then
   echo "css patch marker already present in css/game.css" >&2
   exit 1
 fi
 cat >> "${GAMECSS}" <<'CSSEOF'
 
-/* === build #4 patch (fetch_game.sh): emulator dpad + landscape layout === */
+/* === build #5 patch (fetch_game.sh): emulator dpad + landscape layout === */
 .xpad{position:relative;filter:drop-shadow(0 3px 0 #141d33)}
 .xpad>span{display:flex;align-items:center;justify-content:center}
 .xpad .xarm,.xpad .xmid{background:#415378;color:#fff;font-size:2.4vh;line-height:1}
@@ -204,16 +213,17 @@ cat >> "${GAMECSS}" <<'CSSEOF'
 .xpad .xarm.right{border:var(--px) solid var(--ink);border-left:0;border-radius:0 6px 6px 0}
 .xpad[data-active-dir="up"] .xarm.up,.xpad[data-active-dir="down"] .xarm.down,.xpad[data-active-dir="left"] .xarm.left,.xpad[data-active-dir="right"] .xarm.right{background:#5d76ab;box-shadow:inset 0 3px 6px #10182e99}
 @media (orientation:landscape) and (min-aspect-ratio:13/10){
- #game[data-panel="field"] #console{width:min(98%,142vh);height:98%;top:1%}
+ #game[data-panel="field"] #console{width:100%;left:0;transform:none;height:98%;top:1%}
+ #game[data-panel="field"] #screen{width:114vh;align-self:center}
  #game[data-panel="field"] #panel{position:static;height:0;min-height:0}
  #game[data-panel="field"] .mapPanel{position:absolute;inset:0;padding:0;background:none;border:0;box-shadow:none;pointer-events:none;z-index:6}
  #game[data-panel="field"] .mapPanel>*{pointer-events:auto}
- #game[data-panel="field"] .mapPanel .dpad{position:absolute;left:2.6vh;bottom:2.6vh;width:26vh;height:26vh}
+ #game[data-panel="field"] .mapPanel .dpad{position:absolute;left:2vh;bottom:3vh;width:26vh;height:26vh}
  #game[data-panel="field"] .mapPanel .dpad .xarm{font-size:3.6vh}
- #game[data-panel="field"] .mapPanel .actkey{position:absolute;right:2.6vh;bottom:2.6vh;width:14vh;height:14vh;font-size:5.2vh}
- #game[data-panel="field"] .mapPanel .navMenu{position:absolute;right:2.6vh;bottom:19.5vh;display:flex;flex-direction:column;height:auto;width:17vh;gap:1vh;flex:none}
+ #game[data-panel="field"] .mapPanel .actkey{position:absolute;right:2vh;bottom:3vh;width:14vh;height:14vh;font-size:5.2vh}
+ #game[data-panel="field"] .mapPanel .navMenu{position:absolute;right:2vh;bottom:20vh;display:flex;flex-direction:column;height:auto;width:17vh;gap:1vh;flex:none}
  #game[data-panel="field"] .mapPanel .navMenu button{flex:none;font-size:2.4vh;padding:.32em .4em}
- #game[data-panel="field"] .mapPanel #mapHint{position:absolute;left:2.6vh;top:9.8vh;max-width:37vh;background:#fff9dfd9;border:var(--px) solid var(--ink);border-radius:calc(var(--px)*2);padding:.45em .65em;font-size:2vh;line-height:1.35;letter-spacing:0}
+ #game[data-panel="field"] .mapPanel #mapHint{position:absolute;left:calc(50% - 55.5vh);top:17.5vh;max-width:37vh;background:#fff9dfd9;border:var(--px) solid var(--ink);border-radius:calc(var(--px)*2);padding:.45em .65em;font-size:2vh;line-height:1.35;letter-spacing:0}
  #game[data-screen="start"] #intro{gap:1.6vh}
  #game[data-screen="start"] #logo{width:auto;height:15vh;max-width:80%}
  #game[data-screen="start"] #cards{width:min(96%,102vh);gap:2vh}
