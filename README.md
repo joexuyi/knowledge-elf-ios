@@ -20,6 +20,9 @@ HTML5 网页游戏（作者：抖音 ZUOYOUBF @伴你佐佑，原创免费分享
   `scripts/fetch_game.sh` 从源站现拉全量游戏（index/css/12 个
   js/data/1047 个语音 MP3），并硬校验：题库 JSON 可解析且恰好
   2608 题、音频恰好 1047 个且无空文件，校验不过构建直接失败。
+  拉取后还打三组守卫式补丁（锚点命中数不对同样失败）：拆粉丝
+  暗号锁（#2）、模拟器式一体十字键（容器级指针处理、按住滑动
+  换向，#3）、横屏 field 模式覆盖层布局的 CSS 追加块（#3）。
 - `KnowledgeElf/Resources/icon-1024.png.b64` — 图标的 base64 文本
   副本（像素精灵绿底图，1024×1024），CI 用 `scripts/make_icon.sh`
   还原成 PNG。
@@ -33,7 +36,7 @@ GitHub Actions（`.github/workflows/build-ipa.yml`，macos-latest）：
 
 - 显示名：知识精灵大冒险
 - Bundle ID：com.joexuyi.knowledgeelf
-- 版本：1.0.1 (2)
+- 版本：1.0.2 (3)
 - 游戏版本：2.4（源站页面标题《知识精灵大冒险 2.4 · @伴你佐佑
   原创共创版》）
 
