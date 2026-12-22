@@ -24,6 +24,11 @@
 #   pad styling plus a landscape field-mode layout (controls
 #   overlaid on the stage corners); every anchor must hit exactly
 #   once or the build fails
+# - build #4 extends that appended css block: landscape start
+#   screen fit (the #intro column was ~100vh tall and overflowed
+#   top and bottom on landscape phones) and a narrower landscape
+#   console for battle/question screens (their column also added
+#   up past the 98vh console height)
 set -eu
 cd "$(dirname "$0")/.."
 ROOT="${PWD}"
@@ -179,16 +184,16 @@ if ! grep -q 'padDirAt' "${MAINJS}"; then
 fi
 echo "dpad patch verified in js/main.js"
 
-echo "patch css/game.css: append build #3 styles (xpad + landscape)"
+echo "patch css/game.css: append build #4 styles (xpad + landscape)"
 GAMECSS="${DEST}/css/game.css"
-CSSMARKER='build #3 patch (fetch_game.sh)'
+CSSMARKER='build #4 patch (fetch_game.sh)'
 if grep -q "${CSSMARKER}" "${GAMECSS}"; then
   echo "css patch marker already present in css/game.css" >&2
   exit 1
 fi
 cat >> "${GAMECSS}" <<'CSSEOF'
 
-/* === build #3 patch (fetch_game.sh): emulator dpad + landscape layout === */
+/* === build #4 patch (fetch_game.sh): emulator dpad + landscape layout === */
 .xpad{position:relative;filter:drop-shadow(0 3px 0 #141d33)}
 .xpad>span{display:flex;align-items:center;justify-content:center}
 .xpad .xarm,.xpad .xmid{background:#415378;color:#fff;font-size:2.4vh;line-height:1}
@@ -209,6 +214,17 @@ cat >> "${GAMECSS}" <<'CSSEOF'
  #game[data-panel="field"] .mapPanel .navMenu{position:absolute;right:2.6vh;bottom:19.5vh;display:flex;flex-direction:column;height:auto;width:17vh;gap:1vh;flex:none}
  #game[data-panel="field"] .mapPanel .navMenu button{flex:none;font-size:2.4vh;padding:.32em .4em}
  #game[data-panel="field"] .mapPanel #mapHint{position:absolute;left:2.6vh;top:9.8vh;max-width:37vh;background:#fff9dfd9;border:var(--px) solid var(--ink);border-radius:calc(var(--px)*2);padding:.45em .65em;font-size:2vh;line-height:1.35;letter-spacing:0}
+ #game[data-screen="start"] #intro{gap:1.6vh}
+ #game[data-screen="start"] #logo{width:auto;height:15vh;max-width:80%}
+ #game[data-screen="start"] #cards{width:min(96%,102vh);gap:2vh}
+ #game[data-screen="start"] .card .label{font-size:3.6vh}
+ #game[data-screen="start"] .card .type{font-size:2.3vh}
+ #game[data-screen="start"] .pick{font-size:2.9vh}
+ #game[data-screen="start"] #welcome{width:min(96%,102vh);min-height:0;padding:1vh 2.5vh 1vh 11vh;font-size:2.3vh}
+ #game[data-screen="start"] #doctor{width:9vh;height:9vh;left:1.2vh;bottom:.6vh}
+ #game[data-screen="start"] #introHonor{width:min(96%,102vh);padding:.55vh 1.2vh;font-size:1.9vh}
+ #game[data-screen="start"] #introHonor .honorTicker,#game[data-screen="start"] #introHonor .honorBtn{font-size:1.9vh}
+ #game:not([data-screen="start"]):not([data-screen="evolve"]):not([data-panel="field"]) #console{width:min(96%,95vh)}
 }
 CSSEOF
 if ! grep -q "${CSSMARKER}" "${GAMECSS}"; then
