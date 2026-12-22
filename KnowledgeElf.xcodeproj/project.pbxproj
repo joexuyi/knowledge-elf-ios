@@ -1,0 +1,200 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		EE0000000000000000000001 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = AppDelegate.swift; path = KnowledgeElf/App/AppDelegate.swift; sourceTree = "<group>"; };
+		EE0000000000000000000002 /* ViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = ViewController.swift; path = KnowledgeElf/App/ViewController.swift; sourceTree = "<group>"; };
+		EE000000000000000000000A /* LocalServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = LocalServer.swift; path = KnowledgeElf/App/LocalServer.swift; sourceTree = "<group>"; };
+		EE0000000000000000000003 /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		EE0000000000000000000004 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
+		EE0000000000000000000005 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
+		EE000000000000000000000B /* Network.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Network.framework; path = System/Library/Frameworks/Network.framework; sourceTree = SDKROOT; };
+		EE0000000000000000000006 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = Assets.xcassets; path = KnowledgeElf/Resources/Assets.xcassets; sourceTree = "<group>"; };
+		EE0000000000000000000007 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = Info.plist; path = KnowledgeElf/Resources/Info.plist; sourceTree = "<group>"; };
+		EE0000000000000000000009 /* game */ = {isa = PBXFileReference; lastKnownFileType = folder; name = game; path = KnowledgeElf/Resources/game; sourceTree = "<group>"; };
+		EE0000000000000000000008 /* KnowledgeElf.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = KnowledgeElf.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EE0000000000000000000011 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000001 /* AppDelegate.swift */; };
+		EE0000000000000000000012 /* ViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000002 /* ViewController.swift */; };
+		EE000000000000000000001A /* LocalServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE000000000000000000000A /* LocalServer.swift */; };
+		EE0000000000000000000013 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000003; };
+		EE0000000000000000000014 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000004; };
+		EE0000000000000000000015 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000005; };
+		EE000000000000000000001B /* Network.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EE000000000000000000000B; };
+		EE0000000000000000000016 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000006; };
+		EE0000000000000000000017 /* game in Resources */ = {isa = PBXBuildFile; fileRef = EE0000000000000000000009; };
+		EE0000000000000000000021 /* App */ = {
+					isa = PBXGroup;
+					children = (
+						EE0000000000000000000001,
+						EE0000000000000000000002,
+						EE000000000000000000000A,
+					);
+					name = App;
+					sourceTree = "<group>";
+				};
+		EE0000000000000000000022 /* Resources */ = {
+					isa = PBXGroup;
+					children = (
+						EE0000000000000000000006,
+						EE0000000000000000000007,
+						EE0000000000000000000009,
+					);
+					name = Resources;
+					sourceTree = "<group>";
+				};
+		EE0000000000000000000023 /* Products */ = {
+					isa = PBXGroup;
+					children = (
+						EE0000000000000000000008,
+					);
+					name = Products;
+					sourceTree = "<group>";
+				};
+		EE0000000000000000000024 = {
+					isa = PBXGroup;
+					children = (
+						EE0000000000000000000021,
+						EE0000000000000000000022,
+						EE0000000000000000000023,
+					);
+					sourceTree = "<group>";
+				};
+		EE0000000000000000000031 /* Sources */ = {
+					isa = PBXSourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						EE0000000000000000000011 /* AppDelegate.swift in Sources */,
+						EE0000000000000000000012 /* ViewController.swift in Sources */,
+						EE000000000000000000001A /* LocalServer.swift in Sources */,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+		EE0000000000000000000032 /* Frameworks */ = {
+					isa = PBXFrameworksBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						EE0000000000000000000013 /* WebKit.framework in Frameworks */,
+						EE0000000000000000000014 /* UIKit.framework in Frameworks */,
+						EE0000000000000000000015 /* Foundation.framework in Frameworks */,
+						EE000000000000000000001B /* Network.framework in Frameworks */,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+		EE0000000000000000000033 /* Resources */ = {
+					isa = PBXResourcesBuildPhase;
+					buildActionMask = 2147483647;
+					files = (
+						EE0000000000000000000016 /* Assets.xcassets in Resources */,
+						EE0000000000000000000017 /* game in Resources */,
+					);
+					runOnlyForDeploymentPostprocessing = 0;
+				};
+		EE0000000000000000000041 /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+						CODE_SIGNING_ALLOWED = NO;
+						GENERATE_INFOPLIST_FILE = NO;
+						INFOPLIST_FILE = KnowledgeElf/Resources/Info.plist;
+						IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.joexuyi.knowledgeelf;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+					};
+					name = Debug;
+				};
+		EE0000000000000000000042 /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+						GENERATE_INFOPLIST_FILE = NO;
+						INFOPLIST_FILE = KnowledgeElf/Resources/Info.plist;
+						IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+						PRODUCT_BUNDLE_IDENTIFIER = com.joexuyi.knowledgeelf;
+						PRODUCT_NAME = "$(TARGET_NAME)";
+						SWIFT_VERSION = 5.0;
+						TARGETED_DEVICE_FAMILY = "1,2";
+					};
+					name = Release;
+				};
+		EE0000000000000000000043 /* Debug */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+						SDKROOT = iphoneos;
+					};
+					name = Debug;
+				};
+		EE0000000000000000000044 /* Release */ = {
+					isa = XCBuildConfiguration;
+					buildSettings = {
+						IPHONEOS_DEPLOYMENT_TARGET = 14.0;
+						SDKROOT = iphoneos;
+					};
+					name = Release;
+				};
+		EE0000000000000000000051 /* Build configuration list for PBXNativeTarget "KnowledgeElf" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						EE0000000000000000000041 /* Debug */,
+						EE0000000000000000000042 /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+		EE0000000000000000000052 /* Build configuration list for PBXProject "KnowledgeElf" */ = {
+					isa = XCConfigurationList;
+					buildConfigurations = (
+						EE0000000000000000000043 /* Debug */,
+						EE0000000000000000000044 /* Release */,
+					);
+					defaultConfigurationIsVisible = 0;
+					defaultConfigurationName = Release;
+				};
+		EE0000000000000000000061 /* KnowledgeElf */ = {
+					isa = PBXNativeTarget;
+					buildConfigurationList = EE0000000000000000000051 /* Build configuration list for PBXNativeTarget "KnowledgeElf" */;
+					buildPhases = (
+						EE0000000000000000000031 /* Sources */,
+						EE0000000000000000000032 /* Frameworks */,
+						EE0000000000000000000033 /* Resources */,
+					);
+					buildRules = (
+					);
+					dependencies = (
+					);
+					name = KnowledgeElf;
+					productName = KnowledgeElf;
+					productReference = EE0000000000000000000008 /* KnowledgeElf.app */;
+					productType = "com.apple.product-type.application";
+				};
+		EE0000000000000000000062 /* Project object */ = {
+					isa = PBXProject;
+					attributes = {
+						BuildIndependentTargetsInParallel = 1;
+						LastUpgradeCheck = 1500;
+					};
+					buildConfigurationList = EE0000000000000000000052 /* Build configuration list for PBXProject "KnowledgeElf" */;
+					compatibilityVersion = "Xcode 14.0";
+					developmentRegion = en;
+					hasScannedForEncodings = 0;
+					knownRegions = (
+						en,
+						Base,
+					);
+					mainGroup = EE0000000000000000000024;
+					productRefGroup = EE0000000000000000000023 /* Products */;
+					projectDirPath = "";
+					projectRoot = "";
+					targets = (
+						EE0000000000000000000061 /* KnowledgeElf */,
+					);
+				};
+	};
+	rootObject = EE0000000000000000000062 /* Project object */;
+}

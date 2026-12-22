@@ -1,1 +1,43 @@
-# knowledge-elf-ios
+# 知识精灵大冒险（iOS 壳）
+
+《知识精灵大冒险 2.4》的 iOS WKWebView 壳移植。游戏本体是纯静态
+HTML5 网页游戏（作者：抖音 ZUOYOUBF @伴你佐佑，原创免费分享·禁倒卖），
+源站 http://47.105.55.25/game2/ 。
+
+## 结构
+
+- `KnowledgeElf/App/` — Swift 壳：
+  - `ViewController.swift`：全屏 WKWebView、缩放锁定（注入脚本 +
+    原生手势/缩放锁定）、blob 下载桥（题库导出走系统分享面板）。
+  - `LocalServer.swift`：只绑 127.0.0.1 随机端口的本地 HTTP
+    服务器（Network 框架 NWListener），把打包进 bundle 的游戏
+    目录原样伺服。这样游戏的 `fetch('data/questions.json')`、
+    语音 MP3 的 fetch 解码、localStorage 存档都与原站行为一致，
+    完全离线。服务器起不来时回退到直接 loadFileURL（游戏自带
+    default-bank.js 备用题库）。
+  - 存档用默认持久化 WKWebsiteDataStore，杀掉重开不丢。
+- `KnowledgeElf/Resources/game/` — **不进仓库**。构建时由
+  `scripts/fetch_game.sh` 从源站现拉全量游戏（index/css/12 个
+  js/data/1047 个语音 MP3），并硬校验：题库 JSON 可解析且恰好
+  2608 题、音频恰好 1047 个且无空文件，校验不过构建直接失败。
+- `KnowledgeElf/Resources/icon-1024.png.b64` — 图标的 base64 文本
+  副本（像素精灵绿底图，1024×1024），CI 用 `scripts/make_icon.sh`
+  还原成 PNG。
+
+## 构建
+
+GitHub Actions（`.github/workflows/build-ipa.yml`，macos-latest）：
+拉游戏 → 还原图标 → xcodebuild 无签 Release → 打包
+`KnowledgeElf.ipa` 为 artifact。Joe 用 SideStore/LiveContainer
+自签安装。
+
+- 显示名：知识精灵大冒险
+- Bundle ID：com.joexuyi.knowledgeelf
+- 版本：1.0.0 (1)
+- 游戏版本：2.4（源站页面标题《知识精灵大冒险 2.4 · @伴你佐佑
+  原创共创版》）
+
+## 待真机验证
+
+打开是否正常、选精灵进地图、答题朗读出声、杀掉 App 重开存档
+是否还在、横竖屏切换显示。

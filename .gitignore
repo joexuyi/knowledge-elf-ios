@@ -1,0 +1,8 @@
+# Generated locally / in CI, never committed:
+# - the game itself is fetched from its origin site by
+#   scripts/fetch_game.sh before every build
+KnowledgeElf/Resources/game/
+# - AppIcon PNG is regenerated from icon-1024.png.b64 by scripts/make_icon.sh
+KnowledgeElf/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png
+# - build output
+build/
