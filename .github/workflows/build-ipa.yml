@@ -1,0 +1,59 @@
+name: Build KnowledgeElf IPA (unsigned)
+# Unsigned build -> .ipa artifact; Joe self-signs with SideStore/LiveContainer.
+# The game itself is NOT stored in this repo: scripts/fetch_game.sh
+# downloads the complete game (index/css/js/data + 1047 speech MP3s)
+# from its origin site http://47.105.55.25/game2/ on the runner and
+# verifies the question bank (2608 questions) and audio count before
+# xcodebuild; a failed verification fails the build.
+# Expected repo layout: repo root == knowledge-elf-ios project root
+# (README.md, KnowledgeElf.xcodeproj, KnowledgeElf/, scripts/ side by side).
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'KnowledgeElf/**'
+      - 'KnowledgeElf.xcodeproj/**'
+      - 'scripts/**'
+      - '.github/workflows/build-ipa.yml'
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          python3 --version
+          curl --version | head -1
+
+      - name: Fetch game from origin site into app resources (verified)
+        run: |
+          chmod +x scripts/fetch_game.sh
+          scripts/fetch_game.sh
+
+      - name: Generate AppIcon PNG from base64 copy
+        run: |
+          chmod +x scripts/make_icon.sh
+          scripts/make_icon.sh
+
+      - name: Build unsigned .app (xcodebuild, no signing)
+        run: |
+          xcodebuild -project KnowledgeElf.xcodeproj -target KnowledgeElf \
+            -configuration Release -sdk iphoneos \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            SYMROOT="$PWD/build/xcode" build
+
+      - name: Package IPA
+        run: |
+          APP=$(find build/xcode -name 'KnowledgeElf.app' -maxdepth 3 | head -1)
+          echo "app: ${APP}"
+          mkdir -p build/Payload
+          cp -R "${APP}" build/Payload/
+          (cd build && zip -qr KnowledgeElf.ipa Payload)
+          ls -lh build/KnowledgeElf.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KnowledgeElf-unsigned-ipa
+          path: build/KnowledgeElf.ipa
