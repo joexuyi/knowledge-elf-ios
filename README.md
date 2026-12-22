@@ -33,7 +33,7 @@ GitHub Actions（`.github/workflows/build-ipa.yml`，macos-latest）：
 
 - 显示名：知识精灵大冒险
 - Bundle ID：com.joexuyi.knowledgeelf
-- 版本：1.0.0 (1)
+- 版本：1.0.1 (2)
 - 游戏版本：2.4（源站页面标题《知识精灵大冒险 2.4 · @伴你佐佑
   原创共创版》）
 

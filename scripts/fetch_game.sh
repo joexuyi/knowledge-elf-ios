@@ -13,6 +13,10 @@
 # - data/questions.json must parse and contain exactly 2608 questions
 # - the speech audio list parsed out of js/voices.js must contain
 #   exactly 1047 unique mp3 files, all downloaded and non-empty
+# - after the fetch, js/main.js is patched to drop the fan-code
+#   unlock gate (Joe asked for it removed in build #2): the anchor
+#   "S.version=2;" must occur exactly once and is replaced with
+#   "S.version=2;S.fanUnlocked=true;", then the patch is grep-verified
 set -eu
 cd "$(dirname "$0")/.."
 ROOT="${PWD}"
@@ -77,5 +81,33 @@ if [ "${EMPTY}" != "0" ]; then
   exit 1
 fi
 rm -f "${DEST}/audio-list.txt"
+
+echo "patch js/main.js: remove the fan-code unlock gate"
+MAINJS="${DEST}/js/main.js"
+ANCHORS="$(grep -c 'S\.version=2;' "${MAINJS}" || true)"
+if [ "${ANCHORS}" != "1" ]; then
+  echo "unlock patch anchor count ${ANCHORS} != 1 in js/main.js" >&2
+  exit 1
+fi
+python3 - "${MAINJS}" <<'PYEOF'
+import sys
+path = sys.argv[1]
+with open(path, encoding="utf-8") as fh:
+    src = fh.read()
+old = "S.version=2;"
+new = "S.version=2;S.fanUnlocked=true;"
+assert src.count(old) == 1, "anchor count %d != 1" % src.count(old)
+src = src.replace(old, new)
+assert "S.fanUnlocked=true" in src, "patch did not land"
+with open(path, "w", encoding="utf-8") as fh:
+    fh.write(src)
+print("unlock patch applied: S.fanUnlocked forced to true")
+PYEOF
+if ! grep -q 'S\.fanUnlocked=true' "${MAINJS}"; then
+  echo "unlock patch verification failed: S.fanUnlocked=true not in js/main.js" >&2
+  exit 1
+fi
+echo "unlock patch verified in js/main.js"
+
 echo "game fetch OK: questions=${EXPECTED_QUESTIONS} audio=${GOT}"
 du -sh "${DEST}"
