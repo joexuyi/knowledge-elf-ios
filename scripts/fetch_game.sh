@@ -181,15 +181,20 @@ new_bind = """ const pad=panel.querySelector('.xpad');
  if(pad){
   let padPid=null,padDir='';
   const padDirAt=e=>{
-   const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dead=r.width*.13;
-   if(Math.abs(dx)<dead&&Math.abs(dy)<dead)return '';
-   return Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up')
+   const r=pad.getBoundingClientRect(),dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2),dead=r.width*.14;
+   const ax=dx>dead?'right':(dx<-dead?'left':'');
+   const ay=dy>dead?'down':(dy<-dead?'up':'');
+   if(!ax)return ay;if(!ay)return ax;
+   const mx=Math.abs(dx),my=Math.abs(dy);
+   if(padDir===ax&&my<mx*1.25)return ax;
+   if(padDir===ay&&mx<my*1.25)return ay;
+   return mx>my?ax:ay
   };
   const padSet=e=>{
    const d=padDirAt(e);
    if(d===padDir)return;
    padDir=d;pad.dataset.activeDir=d;
-   if(d)press(d);else keys=''
+   keys=d;held=time
   };
   const padEnd=e=>{
    if(padPid===null||e.pointerId!==padPid)return;
@@ -216,14 +221,14 @@ echo "dpad patch verified in js/main.js"
 
 echo "patch css/game.css: append build #6 styles (xpad + landscape)"
 GAMECSS="${DEST}/css/game.css"
-CSSMARKER='build #6 patch (fetch_game.sh)'
+CSSMARKER='build #8 patch (fetch_game.sh)'
 if grep -q "${CSSMARKER}" "${GAMECSS}"; then
   echo "css patch marker already present in css/game.css" >&2
   exit 1
 fi
 cat >> "${GAMECSS}" <<'CSSEOF'
 
-/* === build #6 patch (fetch_game.sh): emulator dpad + landscape layout === */
+/* === build #8 patch (fetch_game.sh): emulator dpad + landscape layout === */
 .xpad{position:relative;filter:drop-shadow(0 3px 0 #141d33)}
 .xpad>span{display:flex;align-items:center;justify-content:center}
 .xpad .xarm,.xpad .xmid{background:#415378;color:#fff;font-size:2.4vh;line-height:1}
@@ -242,14 +247,16 @@ cat >> "${GAMECSS}" <<'CSSEOF'
  #game[data-panel="field"] #panel{position:static;height:0;min-height:0}
  #game[data-panel="field"] .mapPanel{position:absolute;inset:0;padding:0;background:none;border:0;box-shadow:none;pointer-events:none;z-index:6}
  #game[data-panel="field"] .mapPanel>*{pointer-events:auto}
- #game[data-panel="field"] .mapPanel .dpad{position:absolute;left:2vh;bottom:2.5vh;width:26vh;height:26vh;opacity:.82}
- #game[data-panel="field"] .mapPanel .dpad .xarm{font-size:3.6vh}
+ #game[data-panel="field"] .mapPanel .dpad{position:absolute;left:1.5vh;bottom:2vh;width:40vh;height:40vh;padding:2vh;opacity:.82}
+ #game[data-panel="field"] .mapPanel .dpad .xarm{font-size:4.6vh}
  #game[data-panel="field"] .mapPanel .actkey{position:absolute;right:2vh;bottom:2.5vh;width:14vh;height:14vh;font-size:5.2vh;opacity:.85}
  #game[data-panel="field"] .mapPanel .navMenu{position:absolute;right:2vh;bottom:19.5vh;display:flex;flex-direction:column;height:auto;width:17vh;gap:1vh;flex:none;opacity:.9}
  #game[data-panel="field"] .mapPanel .navMenu button{flex:none;font-size:2.4vh;padding:.32em .4em}
  #game[data-panel="field"] .mapPanel #mapHint{position:absolute;left:2vh;top:9.4vh;max-width:37vh;background:#fff9dfd9;border:var(--px) solid var(--ink);border-radius:calc(var(--px)*2);padding:.45em .65em;font-size:2vh;line-height:1.35;letter-spacing:0}
- #game[data-panel="field"] #creatorBar{position:absolute;left:50%;transform:translateX(-50%);bottom:1.2vh;width:max-content;max-width:96vh;margin:0;padding:2px 8px;font-size:clamp(9px,1.85vh,12px)}
- #game[data-panel="field"] #creatorBar span{white-space:nowrap}
+ #game[data-panel="field"] #creatorBar{position:absolute;left:auto;right:1vh;top:9.5vh;transform:none;bottom:auto;width:24vh;margin:0;padding:6px;flex-direction:column;align-items:stretch;gap:6px;z-index:8;font-size:12px}
+ #game[data-panel="field"] #creatorBar>span{white-space:normal;text-align:center;line-height:1.35}
+ #game[data-panel="field"] #creatorBar .barBtns{flex-direction:column;align-items:stretch;gap:5px}
+ #game[data-panel="field"] #creatorBar .miniHonor,#game[data-panel="field"] #creatorBar .newsBtn{font-size:12px;padding:5px 2px;min-height:28px;display:flex;align-items:center;justify-content:center}
  #game[data-screen="start"] #intro{gap:1.6vh}
  #game[data-screen="start"] #logo{width:auto;height:15vh;max-width:80%}
  #game[data-screen="start"] #cards{width:min(96%,102vh);gap:2vh}
