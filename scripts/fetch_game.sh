@@ -1,12 +1,16 @@
 #!/bin/sh
-# Fetch the complete 《知识精灵大冒险 2.4》 web game from its origin
+# Fetch the complete 《知识精灵大冒险 2.8》 web game from its origin
 # site into KnowledgeElf/Resources/game/ at build time. The game
 # files are NOT committed to this repository; CI runs this script
 # before xcodebuild (mirrored by .github/workflows/build-ipa.yml),
 # and it can also be run locally to populate a working copy.
 #
 # Origin: http://47.105.55.25/game2/ (author: 抖音 ZUOYOUBF @伴你佐佑,
-# free sharing, no resale). Game version: 2.4 (page title).
+# free sharing, no resale). Game version: 2.8 (page title).
+# Build #7: game 2.4 -> 2.8; question bank (2608) and audio (1047)
+# counts verified unchanged against the new source, and all patch
+# anchors (unlock, dpad html, dpad binding) re-verified to occur
+# exactly once in the 2.8 js/main.js before pushing.
 #
 # The fetch is verified, and the build FAILS if verification fails:
 # - every css/js file referenced by index.html must download
@@ -82,8 +86,8 @@ for REF in ${REFS}; do
 done
 
 echo "fetch data/questions.json + data/default-bank.js"
-curl -fsSL --retry 3 "${BASE}/data/questions.json?v=240a" -o "${DEST}/data/questions.json"
-curl -fsSL --retry 3 "${BASE}/data/default-bank.js?v=240a" -o "${DEST}/data/default-bank.js"
+curl -fsSL --retry 3 "${BASE}/data/questions.json?v=282" -o "${DEST}/data/questions.json"
+curl -fsSL --retry 3 "${BASE}/data/default-bank.js?v=282" -o "${DEST}/data/default-bank.js"
 
 echo "verify question bank"
 python3 - "${DEST}/data/questions.json" "${EXPECTED_QUESTIONS}" <<'PYEOF'
